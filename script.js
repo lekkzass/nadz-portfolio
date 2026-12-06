@@ -8,8 +8,8 @@ function applyTheme(dark) {
   themeMeta.content = dark ? "#2f2f34" : "#fcfcfd";
 }
 
-let savedDark = false;
-try { savedDark = localStorage.getItem("portfolio-theme") === "dark"; } catch {}
+let savedDark = true;
+try { savedDark = localStorage.getItem("portfolio-theme") !== "light"; } catch {}
 applyTheme(savedDark);
 themeButton.addEventListener("click", () => {
   const dark = document.documentElement.dataset.theme !== "dark";
